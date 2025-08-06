@@ -30,7 +30,8 @@ license-files = ["LICEN[CS]E*", "PolyForm-Noncommercial-1.0.0.md"]
 
 dependencies = [
   "python-benedict",
-  "typer"
+  "typer",
+  "black"
 ]
 
 [project.scripts]
@@ -44,3 +45,8 @@ Repository = "https://gitlab.com/leswell/quick-actions"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/quick_actions"]
+
+[tool.hatch.envs.default]
+dependencies =[
+  "black"
+]

@@ -12,6 +12,7 @@ let
     # ps.pyyaml
     ps.python-benedict
     ps.typer
+    ps.black
   ]);
 in
 {
