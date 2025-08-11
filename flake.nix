@@ -11,6 +11,7 @@ let
   python-dependencies = (ps: [
     # ps.pyyaml
     ps.python-benedict
+    ps.pyyaml
     ps.typer
     ps.black
     ps.pydantic

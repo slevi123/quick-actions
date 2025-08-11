@@ -26,6 +26,8 @@ class ConfigParser:
         # try:
         toml_data = cls.parse_all_files_per_language("toml", benedict.from_toml)
         read_data.merge(toml_data)
+        yaml_data = cls.parse_all_files_per_language("yaml", benedict.from_yaml)
+        read_data.merge(yaml_data)
         # POSSIBLE NEW LANGUAGE HERE
         # except ValueError as exc:
         #     cls._handle_broken_config_(exc)

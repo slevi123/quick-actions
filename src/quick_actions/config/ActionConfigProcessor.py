@@ -24,7 +24,6 @@ class ActionConfigProcessor:
     def process_prefix_scope(self, prefix: str, subactions: Dict):
         for prefix_scope_option_candidate in constants.PREFIX_SCOPES:
             if subactions.get(prefix_scope_option_candidate):
-                print(prefix_scope_option_candidate)
                 match prefix_scope_option_candidate:
                     case "env":
                         self.prefixed_envs[prefix] = subactions[
