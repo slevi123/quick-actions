@@ -6,6 +6,7 @@ from quick_actions import constants
 
 app = typer.Typer()
 
+
 @app.command()
 def version():
     try:

@@ -31,7 +31,8 @@ license-files = ["LICEN[CS]E*", "PolyForm-Noncommercial-1.0.0.md"]
 dependencies = [
   "python-benedict",
   "typer",
-  "black"
+  "black",
+  "pydantic"
 ]
 
 [project.scripts]

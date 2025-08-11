@@ -1,0 +1,9 @@
+display_prefix = "alma"
+
+[run]
+label = "rofi run"
+exec = "rofi -show run"
+
+[foo.drun]
+exec = "rofi -show drun"
+label = "rofi drun"

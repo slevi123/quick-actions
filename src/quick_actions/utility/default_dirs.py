@@ -12,7 +12,7 @@ def default_config():
     home = Path.home()
 
     if os.name == "posix":  # Unix-like systems (Linux, macOS, etc.)
-        config_path = os.getenv("XDG_DATA_HOME")
+        config_path = Path(os.getenv("XDG_DATA_HOME"))
         if config_path is None:
             config_path = home / ".config" / constants.APP_NAME
     elif os.name == "nt":  # Windows
@@ -23,4 +23,4 @@ def default_config():
         )
         typer.Exit(code=254)
 
-    return config_path
+    return config_path.resolve()

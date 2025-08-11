@@ -13,6 +13,7 @@ let
     ps.python-benedict
     ps.typer
     ps.black
+    ps.pydantic
   ]);
 in
 {
