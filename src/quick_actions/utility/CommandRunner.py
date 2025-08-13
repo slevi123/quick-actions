@@ -1,5 +1,6 @@
 import subprocess
 from typing import Dict
+from pathlib import Path
 import os
 from string import Template
 
@@ -12,6 +13,7 @@ class CommandRunner:
         print_err: bool = True,
         shell: bool = True,
         capture_output: bool = True,
+        cwd: Path = Path.home(),
         timeout: int = 100,
     ):
         environment = os.environ.copy()
@@ -26,6 +28,7 @@ class CommandRunner:
             env=envs,
             capture_output=capture_output,
             timeout=timeout,
+            cwd=cwd,
         )
 
         # FIXME: TO BE REFACTORED

@@ -2,7 +2,7 @@ from pathlib import Path
 from benedict import benedict
 from tomllib import TOMLDecodeError
 from pydantic import ValidationError
-from typing import Self
+from typing import Self, Callable
 import typer
 from rich import print
 
@@ -42,7 +42,7 @@ class ConfigParser:
         action_config_processor = ActionConfigProcessor()
         action_config_processor.load(read_data_dict["actions"])
         read_data_dict["actions"] = action_config_processor.actions
-        # print(read_data_dict)
+        print(read_data_dict)
         # print()
         # print()
         try:
@@ -52,10 +52,14 @@ class ConfigParser:
             # > 'arguments_type'
 
     @classmethod
-    def parse_all_files_per_language(cls, type_suffix: str, parse):
+    def parse_all_files_per_language(
+        cls, type_suffix: str, parse: Callable[[Path], benedict]
+    ):
         file_contents_merged = benedict()
         for file in cls.PATH.rglob(f"*.{type_suffix}"):
             content_dict = parse(file)
+
+            cls._delegate_parent_down_(file.parent, content_dict)
 
             relative_parts = file.parent.relative_to(cls.PATH).parts
             prefix = ".".join(relative_parts)
@@ -66,6 +70,14 @@ class ConfigParser:
                 file_contents_merged[prefix] = content_dict
 
         return file_contents_merged
+
+    @classmethod
+    def _delegate_parent_down_(cls, parent_dir: Path, content_dict: benedict):
+        def callback(d, k, v):
+            if ActionConfigProcessor.is_action_candidate(v):
+                v["parent_dir"] = parent_dir
+
+        content_dict.traverse(callback)
 
     @classmethod
     def _handle_broken_config_(cls, exc: ValueError):

@@ -1,0 +1,7 @@
+[send]
+label = "Send notification"
+exec = 'hyprctl notify 5 10000 "rgb(ff0000)" "fontsize:20 heyypp"'
+
+[send.relpath]
+label = "Send notification from a script"
+exec = './notify'

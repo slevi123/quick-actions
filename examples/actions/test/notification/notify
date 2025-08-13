@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+
+hyprctl notify 5 10000 "rgb(ff0000)" "fontsize:20 heyypp"
