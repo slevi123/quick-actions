@@ -1,0 +1,28 @@
+from typing import Dict, List
+
+from quick_actions.utility.CommandRunner import CommandRunner
+from quick_actions.config.ConfigProvider import config
+
+
+class MenuInvoker:
+    def execute(self, actions: List[str], prompt: str = ""):
+        actions_joined = "\n".join(actions)
+        menu_command = (
+            f"echo '{actions_joined}' | {self.expand_launcher_command(prompt)}"
+        )
+
+        menu_runner = CommandRunner(menu_command, print_err=False)
+
+        if menu_runner.returncode != 0:
+            # FIXME: error handling
+            print("User cancelled the operation.")
+            exit(0)
+
+        menu_output = menu_runner.output.strip()
+        return menu_output
+
+    def expand_launcher_command(self, prompt: str):
+        template = config.general.launcher.launcher_command
+        template = template.replace("{prompt}", prompt)
+
+        return template

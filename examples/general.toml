@@ -11,10 +11,10 @@ disabled_units = [
 
 [general.format]
 show_tags = false 
-show_ids = false
+show_ids = true
 show_prefixes = true 
 
-# menu_prompt = "quick actions"
+menu_prompt = "quick actions"
 
 # # label_style = "{label}"
 # # id_style = "{id}"

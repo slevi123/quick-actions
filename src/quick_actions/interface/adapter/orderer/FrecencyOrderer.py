@@ -1,0 +1,2 @@
+class FrecencyOrderer:
+    pass

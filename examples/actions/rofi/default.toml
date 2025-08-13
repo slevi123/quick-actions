@@ -7,3 +7,5 @@ exec = "rofi -show run"
 [foo.drun]
 exec = "rofi -show drun"
 label = "rofi drun"
+
+

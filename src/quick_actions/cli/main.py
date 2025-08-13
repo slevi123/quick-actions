@@ -10,6 +10,7 @@ from quick_actions import constants
 
 from quick_actions.cli.version import app as version_app
 from quick_actions.cli.menu import app as menu_app
+from quick_actions.cli.show_config import app as show_config_app
 from quick_actions.config.ConfigParser import ConfigParser
 
 
@@ -40,12 +41,12 @@ def default(
     Define your actions easily ... # FIXME: will be extended
     """
     config_path = config.resolve()
-    print(config_path)
     ConfigParser.load(config_path)
 
 
 app.add_typer(version_app)
 app.add_typer(menu_app)
+app.add_typer(show_config_app)
 
 
 def main():

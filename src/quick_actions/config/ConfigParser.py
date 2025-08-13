@@ -2,6 +2,7 @@ from pathlib import Path
 from benedict import benedict
 from tomllib import TOMLDecodeError
 from pydantic import ValidationError
+from typing import Self
 import typer
 from rich import print
 
@@ -11,14 +12,18 @@ from quick_actions.config.ActionConfigProcessor import ActionConfigProcessor
 
 class ConfigParser:
     PATH = None
-    CONFIG_INSTANCE = None
+    CONFIG_INSTANCE: MainConfig = None
+
+    @classmethod
+    def get_instance(cls) -> MainConfig:
+        if cls.CONFIG_INSTANCE is None:
+            raise RuntimeError("Config not initialized!")
+        return cls.CONFIG_INSTANCE
 
     @classmethod
     def load(cls, path: Path):
         cls.PATH = path
         cls.CONFIG_INSTANCE = cls.parse()
-
-        print(cls.CONFIG_INSTANCE)
 
     @classmethod
     def parse(cls):
@@ -37,9 +42,9 @@ class ConfigParser:
         action_config_processor = ActionConfigProcessor()
         action_config_processor.load(read_data_dict["actions"])
         read_data_dict["actions"] = action_config_processor.actions
-        print(read_data_dict)
-        print()
-        print()
+        # print(read_data_dict)
+        # print()
+        # print()
         try:
             return MainConfig(**read_data_dict)
         except ValidationError as exc:
