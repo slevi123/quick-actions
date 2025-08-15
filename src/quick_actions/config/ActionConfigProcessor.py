@@ -27,7 +27,7 @@ class ActionConfigProcessor:
         # TODO: use proper warning log elsewhere
         # print(f"[WARNING]: Action '{candidate["label"]}' has no command")
         return True
-
+    
     def process_prefix_scope(self, prefix: str, subactions: Dict):
         for prefix_scope_option_candidate in PREFIX_SCOPES:
             if subactions.get(prefix_scope_option_candidate):
@@ -49,6 +49,7 @@ class ActionConfigProcessor:
                 if action["id"].startswith(prefix):
                     action["label"] = dprefix + action["label"]
 
+
     def repush_not_action_scope(self, queue: Queue, prefix, subactions: Dict):
         for nested_action_candidate_key, action_candidate in subactions.items():
             if nested_action_candidate_key not in (
@@ -57,6 +58,15 @@ class ActionConfigProcessor:
             ):
                 new_prefix = f"{prefix}.{nested_action_candidate_key}"
                 queue.put((new_prefix, action_candidate))
+    
+    def collect_envs(self):
+        for action in self.actions.values():
+            print(self.prefixed_envs, "......")
+            for prefix, envs in self.prefixed_envs.items():
+                if action["id"].startswith(prefix):
+                    # FIXME: this could be a big problem in future
+                    action["envs"] = envs
+                    # action["envs"] = {**action["envs"], **envs}
 
     def load(self, actions: Dict):
         queue = Queue()
@@ -71,19 +81,18 @@ class ActionConfigProcessor:
             self.repush_not_action_scope(queue, prefix, subactions)
 
             for name, candidate in subactions.items():
-                if prefix:
-                    new_prefix = f"{prefix}.{name}"
-                else:
-                    new_prefix = name
+                new_prefix = f"{prefix}.{name}" if prefix else name
+
                 if self.is_action_candidate(candidate):
                     flattened[new_prefix] = {"id": new_prefix, **candidate}
 
                 elif isinstance(candidate, dict):
                     queue.put((new_prefix, candidate))
-                else:
-                    # TODO: custom exceptions
-                    print("Unkown action")
+                elif name not in ACTION_SCOPES:
+                    # FIXME: handle unkown options at leafs
+                    print(f"Unkown option: {prefix}:{name} with value: {candidate}-.-")
                     typer.Exit(1)
 
         self.actions = flattened
         self.concat_display_prefixes()
+        self.collect_envs()

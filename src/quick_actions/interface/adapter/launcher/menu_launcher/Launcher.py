@@ -11,14 +11,16 @@ from quick_actions.utility.functions import find_first
 
 
 class Launcher(LauncherPort, key_id="menu-launcher"):
+    def __init__(self):
+        self.menu_invoker = MenuInvoker()
+
     def main_menu(self, actions: List[ActionConfig]) -> Optional[ActionConfig]:
         formatter = Formatter()
-        menu_invoker = MenuInvoker()
 
         action_lookup = {formatter.format_action(action): action for action in actions}
         action_representations = tuple(map(formatter.format_action, actions))
 
-        chosen_representation: Optional[str] = menu_invoker.execute(
+        chosen_representation: Optional[str] = self.menu_invoker.execute(
             action_representations
         )
         chosen_id = action_lookup.get(chosen_representation)
@@ -26,7 +28,7 @@ class Launcher(LauncherPort, key_id="menu-launcher"):
         return chosen_id
 
     def ask(self, prompt: str) -> Optional[str]:
-        pass
+        return self.menu_invoker.execute([], prompt)
 
     def show_output(self, output: str) -> bool:
         pass

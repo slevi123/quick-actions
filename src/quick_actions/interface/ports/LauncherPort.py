@@ -5,7 +5,7 @@ from quick_actions.config.types.ActionConfig import ActionConfig
 from quick_actions.interface.ports.PortBase import PortBase
 
 
-class LauncherPort(PortBase, ABC, port=True):
+class LauncherPort(PortBase["LauncherPort"], ABC, port=True):
     @abstractmethod
     def main_menu(self, actions: List[ActionConfig]) -> Optional[ActionConfig]:
         pass

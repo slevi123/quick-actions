@@ -1,11 +1,15 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from pathlib import Path
+from typing import List, Dict
 
 
 class ActionConfig(BaseModel):
     id: str
     label: str
     exec: str = ""
+    # TODO: maybe create config which represents better the config and create models...
+    envs: Dict = Field(default_factory=dict)
+    ask_arg: bool | int | Dict[str, str] = False
     parent_dir: Path
     # sleep_before: float | int | None = None
     # search_tags: str | None = None

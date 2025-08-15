@@ -16,11 +16,14 @@ class CommandRunner:
         cwd: Path = Path.home(),
         timeout: int = 100,
     ):
-        environment = os.environ.copy()
+        print(envs, "-----------")
         if envs is not None:
+            
+            default_env = os.environ.copy()
             envs = {name: os.path.expandvars(value) for name, value in envs.items()}
             envs.update(**default_env)
 
+        # print(envs, "-----------")
         self.process = subprocess.run(
             command,
             shell=shell,

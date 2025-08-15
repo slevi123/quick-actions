@@ -7,7 +7,7 @@ from .ports.ShenaniganPort import ShenaniganPort
 LauncherContainer = LauncherPort
 OrdererContainer = OrdererPort
 ExecutorContainer = ExecutorPort
-ShenaniganContainer = LauncherPort
+ShenaniganContainer = ShenaniganPort
 
 __all__ = [
     "LauncherContainer",

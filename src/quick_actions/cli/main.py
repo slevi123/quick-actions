@@ -11,6 +11,7 @@ from quick_actions import constants
 from quick_actions.cli.version import app as version_app
 from quick_actions.cli.menu import app as menu_app
 from quick_actions.cli.show_config import app as show_config_app
+from quick_actions.cli.run import app as run_app
 from quick_actions.config.ConfigParser import ConfigParser
 
 
@@ -47,6 +48,7 @@ def default(
 app.add_typer(version_app)
 app.add_typer(menu_app)
 app.add_typer(show_config_app)
+app.add_typer(run_app)
 
 
 def main():
