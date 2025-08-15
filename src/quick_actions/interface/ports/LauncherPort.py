@@ -15,7 +15,7 @@ class LauncherPort(PortBase["LauncherPort"], ABC, port=True):
         pass
 
     @abstractmethod
-    def show_output(self, output: str) -> bool:
+    def show_output(self, output: str) -> Optional[str]:
         pass
 
     @abstractmethod

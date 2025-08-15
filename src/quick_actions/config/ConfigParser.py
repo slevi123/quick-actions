@@ -42,9 +42,6 @@ class ConfigParser:
         action_config_processor = ActionConfigProcessor()
         action_config_processor.load(read_data_dict["actions"])
         read_data_dict["actions"] = action_config_processor.actions
-        print(read_data_dict)
-        # print()
-        # print()
         try:
             return MainConfig(**read_data_dict)
         except ValidationError as exc:

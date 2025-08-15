@@ -61,7 +61,6 @@ class ActionConfigProcessor:
     
     def collect_envs(self):
         for action in self.actions.values():
-            print(self.prefixed_envs, "......")
             for prefix, envs in self.prefixed_envs.items():
                 if action["id"].startswith(prefix):
                     # FIXME: this could be a big problem in future

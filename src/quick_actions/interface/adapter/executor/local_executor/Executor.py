@@ -6,7 +6,8 @@ from quick_actions.utility.CommandRunner import CommandRunner
 
 
 class Executor(ExecutorPort, key_id="local-executor"):
-    def execute(self, action: ActionConfig, args:Dict[str, str], use_shenanigan: Callable):
+    def execute(self, action: ActionConfig, args:Dict[str, str], use_shenanigan: Callable) -> str:
         # use_shenanigan("show")
         envs = {**action.envs, **args}
         command_runner = CommandRunner(command=action.exec, cwd=action.parent_dir, envs=envs)
+        return command_runner.output

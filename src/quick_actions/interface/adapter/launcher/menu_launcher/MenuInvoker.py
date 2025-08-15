@@ -5,8 +5,8 @@ from quick_actions.config.ConfigProvider import config
 
 
 class MenuInvoker:
-    def execute(self, actions: List[str], prompt: str = ""):
-        actions_joined = "\n".join(actions)
+    def execute(self, options: List[str], prompt: str = ""):
+        actions_joined = "\n".join(options)
         menu_command = (
             f"echo '{actions_joined}' | {self.expand_launcher_command(prompt)}"
         )

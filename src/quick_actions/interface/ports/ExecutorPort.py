@@ -6,5 +6,5 @@ from quick_actions.config.types.ActionConfig import ActionConfig
 
 class ExecutorPort(PortBase["ExecutorPort"], ABC, port=True):
     @abstractmethod
-    def execute(action: ActionConfig, args:Dict[str, str], use_shenanigan: Callable):
+    def execute(action: ActionConfig, args:Dict[str, str], use_shenanigan: Callable) -> str:
         pass

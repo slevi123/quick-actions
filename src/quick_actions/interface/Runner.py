@@ -17,9 +17,9 @@ class Runner:
         #   1. CLI argument
         #   2. DEFAULT - from config
         #   3. fallback: first launcher
-        self.launcher = LauncherContainer.get_adapter(
-            "menu-launcher", default="first"
-        )
+        self.launcher = LauncherContainer.get_adapter("menu-launcher", default="first")
+        self.executor = ExecutorContainer.get_adapter("local-executor", default="first")
+
     
     def run_id(self, action_id: str
     # , arguments: Dict
@@ -36,7 +36,11 @@ class Runner:
             selected_action = self.__main_menu(actions.values())
 
         args = self.__collect_arguments(selected_action)
-        self.__execute_action(selected_action, args, use_shenanigan)
+        output = self.__execute_action(selected_action, args, use_shenanigan)
+
+        # FIXME: handle optionals
+
+        self.__show_output(output)
 
     def __main_menu(self, actions: List[ActionConfig]) -> str:
         return self.launcher.main_menu(actions)
@@ -62,5 +66,7 @@ class Runner:
         # 1. action scope option
         # 2. DEFAULT_EXECUTOR from config
         # 3. fallback: first executor
-        executor = ExecutorContainer.get_adapter("local-executor", default="first")
-        executor.execute(action, args, use_shenanigan)
+        return self.executor.execute(action, args, use_shenanigan)
+
+    def __show_output(self, output: str):
+        return self.launcher.show_output(output)

@@ -2,3 +2,4 @@
 
 hyprctl notify 5 10000 "rgb(ff0000)" "fontsize:20 $ARG"
 # hyprctl notify 5 10000 "rgb(ff0000)" "fontsize:20 $MESSAGE"
+echo "sent"

@@ -30,8 +30,9 @@ class Launcher(LauncherPort, key_id="menu-launcher"):
     def ask(self, prompt: str) -> Optional[str]:
         return self.menu_invoker.execute([], prompt)
 
-    def show_output(self, output: str) -> bool:
-        pass
+    def show_output(self, output: str) -> Optional[str]:
+        lines = output.strip().split("\n")
+        return self.menu_invoker.execute(lines, "output") # TODO: magic literal 
 
     def show_error(self, title: str, message: str = "") -> bool:
         pass
