@@ -1,5 +1,5 @@
 from abc import ABCMeta
-from typing import Self, Optional, Type, TypeVar, ClassVar, Generic
+from typing import Self, Optional, Type, TypeVar, ClassVar, Generic, Iterator, Dict
 
 
 T = TypeVar("T", bound="PortBase")
@@ -15,63 +15,75 @@ class PortMeta(ABCMeta):
         bases: tuple,
         dct: dict,
         port: bool = False,
-        key_id: str = None,
+        key_id: Optional[str] = None,
         **kwargs,
     ) -> Type:
-        new_cls = super().__new__(cls, name, bases, dct)
-
         if port:
-            new_cls._first_adapter_: T = None
-            new_cls.__port_registry__: Dict[str, T] = {}
-            new_cls.__is_port__ = True
-            return new_cls
+            dct["_first_adapter_"] = None
+            dct["__port_registry__"] = {}
+            dct["__is_port__"] = True
+            dct["__configured_adapter__"] = None
 
         is_adapter = any(getattr(b, "__is_port__", False) for b in bases)
 
+        new_cls = super().__new__(cls, name, bases, dct)
         if is_adapter:
             if key_id is None:
-                raise TypeError(
-                    f"{new_cls.__name__} must define class attribute 'key_id'"
-                )
-            new_cls._register_adapter_(key_id, new_cls)
+                raise TypeError(f"{name} must define class attribute 'key_id'")
 
-        # is_adapter = getattr(new_cls, "__port_registry__", None) is not None
-        # #new_cls.__init_subclass__ = classmethod(__init_subclass__)
+            for base in bases:
+                if base.__is_port__:
+                    base._register_adapter_(key_id, new_cls())
 
         return new_cls
 
 
 class PortBase(Generic[T], metaclass=PortMeta):
-    # FIXME: fix this big boss of type hinting, I have some hours in this and still not works :))  
-    # try:
-        # executor = ExecutorContainer.get_adapter("local-executor", default="first")
-        # executor.|execute(action, None)
-    # the part after | won't be type hinted... :(
-    # UPDATE: solved, but I still to fix some typing here in this file 
+    _first_adapter_: Optional[str]
+    __port_registry__: Dict[str, T]
+    __is_port__: bool
+    __configured_adapter__: Optional[T]
+
     @classmethod
-    def _register_adapter_(cls, key_id: str, clazz):
+    def _register_adapter_(cls, key_id: str, clazz_instance: T):
         if cls._first_adapter_ is None:
-            cls._first_adapter_ = clazz
-            # FIXME: maybe avoid eager initializtion, 
+            cls._first_adapter_ = key_id
+            # FIXME: maybe avoid eager initializtion,
             #   for example, if only one executor will be run, consider daemon and caching.
-        cls.__port_registry__[key_id] = clazz()
+        cls.__port_registry__[key_id] = clazz_instance
         print(f"Registered {key_id} -> {cls.__name__}")
 
     @classmethod
-    def get_adapter(cls, key_id: str, default: str = None) -> T:
+    def get_adapter(
+        cls, key_id: str, default_strategy: Optional[str] = None
+    ) -> Optional[T]:
         if len(cls.__port_registry__) == 0:
             # TODO: handle & log
             raise RuntimeError("No Registered Implementor")
-        match default:
-            case "first":
-                default_impl = cls._first_adapter_
-            case None:
-                default_impl = None
 
-        implementation_clazz = cls.__port_registry__.get(key_id, default_impl)
+        default_impl_key = None
+        match default_strategy:
+            case "first":
+                if cls._first_adapter_ is None:
+                    raise RuntimeError(
+                        "Please register adapters first!"
+                    )  # TODO: handle error
+                default_impl_key = cls.__port_registry__.get(cls._first_adapter_)
+
+        implementation_clazz = cls.__port_registry__.get(key_id, default_impl_key)
         return implementation_clazz
 
     @classmethod
-    def adapters(cls):
+    def get_configured(cls) -> T:
+        if cls.__configured_adapter__ is None:
+            raise RuntimeError("No Adapter configured")  # TODO: handle error
+        return cls.__configured_adapter__
+
+    @classmethod
+    def set_configured_adapter(cls, key_id: str, default: Optional[str] = None):
+        cls.__configured_adapter__ = cls.get_adapter(key_id, default)
+
+    @classmethod
+    def adapters(cls) -> Iterator[T]:
         # FIXME: make sure no collision in commands
         return iter(cls.__port_registry__.values())

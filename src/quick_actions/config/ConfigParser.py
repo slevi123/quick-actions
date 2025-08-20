@@ -2,9 +2,10 @@ from pathlib import Path
 from benedict import benedict
 from tomllib import TOMLDecodeError
 from pydantic import ValidationError
-from typing import Self, Callable
+from typing import Self, Callable, Dict, Any
 import typer
 from rich import print
+from typing import Optional
 
 from quick_actions.config.types.Config import MainConfig
 from quick_actions.config.ActionConfigProcessor import ActionConfigProcessor
@@ -12,7 +13,7 @@ from quick_actions.config.ActionConfigProcessor import ActionConfigProcessor
 
 class ConfigParser:
     PATH = None
-    CONFIG_INSTANCE: MainConfig = None
+    CONFIG_INSTANCE: Optional[MainConfig] = None
 
     @classmethod
     def get_instance(cls) -> MainConfig:
@@ -21,12 +22,13 @@ class ConfigParser:
         return cls.CONFIG_INSTANCE
 
     @classmethod
-    def load(cls, path: Path):
+    def load(cls, path: Path) -> MainConfig:
         cls.PATH = path
         cls.CONFIG_INSTANCE = cls.parse()
+        return cls.CONFIG_INSTANCE
 
     @classmethod
-    def parse(cls):
+    def parse(cls) -> MainConfig:
         read_data = benedict()
         # try:
         toml_data = cls.parse_all_files_per_language("toml", benedict.from_toml)
@@ -40,18 +42,21 @@ class ConfigParser:
         read_data_dict = dict(read_data)
 
         action_config_processor = ActionConfigProcessor()
-        action_config_processor.load(read_data_dict["actions"])
+        actions_dict: Dict[str, Any] = read_data_dict["actions"]
+        action_config_processor.load(actions_dict)
         read_data_dict["actions"] = action_config_processor.actions
         try:
             return MainConfig(**read_data_dict)
         except ValidationError as exc:
             print(repr(exc.errors()))
+            # FIXME: error handling
+            raise RuntimeError("wrong config")
             # > 'arguments_type'
 
     @classmethod
     def parse_all_files_per_language(
         cls, type_suffix: str, parse: Callable[[Path], benedict]
-    ):
+    ) -> Dict[str, Any]:
         file_contents_merged = benedict()
         for file in cls.PATH.rglob(f"*.{type_suffix}"):
             content_dict = parse(file)
@@ -80,13 +85,13 @@ class ConfigParser:
     def _handle_broken_config_(cls, exc: ValueError):
         # FIXME: broken config handling
         print(exc)
-        Typer.Exit()
+        typer.Exit()
 
     @classmethod
     def _handle_unkown_options_(cls):
         # FIXME: unkown config option handling
         print("unkown config option")
-        Typer.Exit()
+        typer.Exit()
 
 
 if __name__ == "__main__":

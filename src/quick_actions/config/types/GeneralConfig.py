@@ -15,5 +15,8 @@ class GeneralConfig(BaseModel):
     format: FormatConfig = Field(default_factory=FormatConfig)
     launcher: LauncherConfig = Field(default_factory=LauncherConfig)
 
+    default_launcher: str = "menu-launcher"
+    default_executor: str = "local-executor"
+
     # persistance_settings: Persistance = None
     # persistance: InitVar[ Dict | None] = None

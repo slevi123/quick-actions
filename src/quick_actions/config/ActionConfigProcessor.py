@@ -27,7 +27,7 @@ class ActionConfigProcessor:
         # TODO: use proper warning log elsewhere
         # print(f"[WARNING]: Action '{candidate["label"]}' has no command")
         return True
-    
+
     def process_prefix_scope(self, prefix: str, subactions: Dict):
         for prefix_scope_option_candidate in PREFIX_SCOPES:
             if subactions.get(prefix_scope_option_candidate):
@@ -49,7 +49,6 @@ class ActionConfigProcessor:
                 if action["id"].startswith(prefix):
                     action["label"] = dprefix + action["label"]
 
-
     def repush_not_action_scope(self, queue: Queue, prefix, subactions: Dict):
         for nested_action_candidate_key, action_candidate in subactions.items():
             if nested_action_candidate_key not in (
@@ -58,7 +57,7 @@ class ActionConfigProcessor:
             ):
                 new_prefix = f"{prefix}.{nested_action_candidate_key}"
                 queue.put((new_prefix, action_candidate))
-    
+
     def collect_envs(self):
         for action in self.actions.values():
             for prefix, envs in self.prefixed_envs.items():

@@ -17,7 +17,7 @@ class CommandRunner:
         timeout: int = 100,
     ):
         if envs is not None:
-            
+
             default_env = os.environ.copy()
             envs = {name: os.path.expandvars(value) for name, value in envs.items()}
             envs.update(**default_env)

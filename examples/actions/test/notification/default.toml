@@ -9,3 +9,4 @@ exec = 'hyprctl notify 5 10000 "rgb(ff0000)" "fontsize:20 $MESSAGE"'
 label = "Send notification from a script"
 exec = './notify'
 ask_arg = true
+prefix = '.'

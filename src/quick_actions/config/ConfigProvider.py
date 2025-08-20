@@ -7,7 +7,7 @@ from rich import print
 
 class ConfigProvider:
     """This class is kinda a small proxy around MainConfig,
-    to be able to call config singleton simply config.
+    to be able to call 'config.get_instance()' simply 'config'.
     (`from ConfigProvider import config`)
 
     Problem it solves:

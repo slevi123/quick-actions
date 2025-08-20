@@ -1,11 +1,11 @@
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 from quick_actions.utility.CommandRunner import CommandRunner
 from quick_actions.config.ConfigProvider import config
 
 
 class MenuInvoker:
-    def execute(self, options: List[str], prompt: str = ""):
+    def execute(self, options: List[str], prompt: str = "") -> Optional[str]:
         actions_joined = "\n".join(options)
         menu_command = (
             f"echo '{actions_joined}' | {self.expand_launcher_command(prompt)}"

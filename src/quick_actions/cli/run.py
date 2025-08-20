@@ -14,4 +14,3 @@ app = typer.Typer()
 def run(action: str):
 
     Runner().run_id(action)
-
