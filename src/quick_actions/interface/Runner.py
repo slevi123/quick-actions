@@ -46,7 +46,7 @@ class Runner:
             args = args | main_menu_result.args
 
         args = self.__collect_arguments(selected_action, args, use_shenanigan)
-        
+
         output = self.__execute_action(selected_action, args, use_shenanigan)
 
         # FIXME: handle typing.Optional returns

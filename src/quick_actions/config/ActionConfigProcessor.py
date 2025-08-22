@@ -14,7 +14,7 @@ class ActionConfigProcessor:
     def __init__(self):
         self.prefixed_envs = {}
         self.display_prefixes = {}
-        # TODO: prefix scoped shenanigen config, maybe start with __, self.prefixed_shanenigen 
+        # TODO: prefix scoped shenanigen config, maybe start with __, self.prefixed_shanenigen
 
         # FIXME:: check id collisions
         self.actions = {}
@@ -93,7 +93,7 @@ class ActionConfigProcessor:
             for name, candidate in subactions.items():
                 new_prefix = f"{prefix}.{name}" if prefix else name
 
-                if self.is_action_candidate(candidate): 
+                if self.is_action_candidate(candidate):
                     candidate_new = self.process_shenanigen_extra(candidate)
                     flattened[new_prefix] = {"id": new_prefix, **candidate_new}
 

@@ -4,13 +4,9 @@ from typing import Dict, Generic, Iterator, Optional, Type, TypeVar
 
 T = TypeVar("T")
 
+
 class ContainerMeta(ABCMeta):
-    def __new__(
-        cls,
-        name: str,
-        bases: tuple,
-        dct: dict
-    ) -> Type:
+    def __new__(cls, name: str, bases: tuple, dct: dict) -> Type:
         dct["_first_adapter_"] = None
         dct["__port_registry__"] = {}
         dct["__configured_adapter__"] = None
@@ -20,7 +16,7 @@ class ContainerMeta(ABCMeta):
         return new_cls
 
 
-class ContainerBase(Generic[T], metaclass = ContainerMeta):
+class ContainerBase(Generic[T], metaclass=ContainerMeta):
     _first_adapter_: Optional[str]
     __port_registry__: Dict[str, T]
     __configured_adapter__: Optional[T]

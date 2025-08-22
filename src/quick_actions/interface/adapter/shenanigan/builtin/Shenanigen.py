@@ -20,7 +20,9 @@ class Shenanigan(ShenaniganPort):
                 return LauncherContainer.get_configured().ask(*args, **kwargs)
             case "save":
                 return
-            case "load": 
+            case "load":
                 return
             case _:
-                raise RuntimeError(f"Command {command} not found!") # FIXME: handle not found shenanigan command
+                raise RuntimeError(
+                    f"Command {command} not found!"
+                )  # FIXME: handle not found shenanigan command

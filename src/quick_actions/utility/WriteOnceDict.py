@@ -3,6 +3,7 @@ from typing import Generic, TypeVar
 K = TypeVar("K")
 V = TypeVar("V")
 
+
 class WriteOnceDict(Generic[K, V], dict[K, V]):
     def __setitem__(self, key: K, value: V):
         if key in self:

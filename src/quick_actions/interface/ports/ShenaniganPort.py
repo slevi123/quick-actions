@@ -9,7 +9,6 @@ class ShenaniganPort(ABC):
     def prefix_shenanigen_command(cls, command: str) -> str:
         return "-".join((cls.SHENANIGEN_PREFIX, command))
 
-    
     @classmethod
     @abstractmethod
     def register_commands(cls) -> Tuple[str, ...]:
@@ -21,4 +20,3 @@ class ShenaniganPort(ABC):
 
     def post_output_hook(self):
         pass
-

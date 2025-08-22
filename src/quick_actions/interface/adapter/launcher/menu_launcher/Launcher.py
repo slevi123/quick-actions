@@ -41,7 +41,7 @@ class Launcher(LauncherPort):
         chosen_action = action_lookup.get(chosen_representation)
 
         if chosen_action is None:
-            raise RuntimeError("This should not happen") # FIXME: handle error
+            raise RuntimeError("This should not happen")  # FIXME: handle error
 
         return MainMenuResult(chosen_action)
 
