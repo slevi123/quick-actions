@@ -12,7 +12,7 @@ from quick_actions.config.ConfigProvider import config
 from quick_actions.utility.functions import find_first
 
 
-class Launcher(LauncherPort, key_id="menu-launcher"):
+class Launcher(LauncherPort):
     def __init__(self):
         self.menu_invoker = MenuInvoker()
 
@@ -31,11 +31,18 @@ class Launcher(LauncherPort, key_id="menu-launcher"):
             action_representations
         )
 
+        if chosen_representation is None:
+            return None
+
         prefix_result = self.__search_for_prefix(chosen_representation)
         if prefix_result:
             return prefix_result
 
         chosen_action = action_lookup.get(chosen_representation)
+
+        if chosen_action is None:
+            raise RuntimeError("This should not happen") # FIXME: handle error
+
         return MainMenuResult(chosen_action)
 
     def __search_for_prefix(self, term: str) -> Optional[MainMenuResult]:
@@ -47,14 +54,14 @@ class Launcher(LauncherPort, key_id="menu-launcher"):
         return None
 
     def ask(self, prompt: str) -> Optional[str]:
-        return self.menu_invoker.execute([], prompt)
+        return self.menu_invoker.execute(tuple(), prompt)
 
     def show_output(self, output: str) -> Optional[str]:
         lines = output.strip().split("\n")
-        return self.menu_invoker.execute(lines, "output")  # TODO: magic literal
+        return self.menu_invoker.execute(tuple(lines), "output")  # TODO: magic literal
 
     def show_error(self, title: str, message: str = "") -> bool:
-        pass
+        return False
 
     def show_warning(self, title: str, message: str = "") -> bool:
-        show_error(title, message)
+        return self.show_error(title, message)

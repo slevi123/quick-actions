@@ -1,12 +1,12 @@
 from typing import Tuple, Literal, get_args, Callable, Any
 
+from quick_actions.interface.container.LauncherContainer import LauncherContainer
 from quick_actions.interface.ports.ShenaniganPort import ShenaniganPort
-from quick_actions.interface.ports.LauncherPort import LauncherPort
 
 Command = Literal["ask", "save", "load"]
 
 
-class Shenanigan(ShenaniganPort, key_id="builtin"):
+class Shenanigan(ShenaniganPort):
     SHENANIGEN_PREFIX = "builtin"
 
     @classmethod
@@ -14,12 +14,13 @@ class Shenanigan(ShenaniganPort, key_id="builtin"):
         return get_args(Command)
 
     def use(self, command: str, use_shenanigan: Callable, *args, **kwargs) -> Any:
-        command.removeprefix(self.SHENANIGEN_PREFIX)
-        
-        match command:
+        unprefixed_command = command.removeprefix(self.SHENANIGEN_PREFIX + "-")
+        match unprefixed_command:
             case "ask":
-                return LauncherPort.get_configured().ask(*args, **kwargs)
+                return LauncherContainer.get_configured().ask(*args, **kwargs)
             case "save":
                 return
             case "load": 
                 return
+            case _:
+                raise RuntimeError(f"Command {command} not found!") # FIXME: handle not found shenanigan command

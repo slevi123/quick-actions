@@ -2,11 +2,10 @@ from abc import ABC, abstractmethod
 from typing import List, Dict, Optional, Type, Self
 
 from quick_actions.config.types.ActionConfig import ActionConfig
-from quick_actions.interface.ports.PortBase import PortBase
 from quick_actions.interface.model.MainMenuResult import MainMenuResult
 
 
-class LauncherPort(PortBase["LauncherPort"], ABC, port=True):
+class LauncherPort(ABC):
     @abstractmethod
     def main_menu(self) -> Optional[MainMenuResult]:
         # TODO: consider if action should be provided as parameter or config as init param

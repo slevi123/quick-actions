@@ -99,10 +99,10 @@ class ActionConfigProcessor:
 
                 elif isinstance(candidate, dict):
                     queue.put((new_prefix, candidate))
-                elif name not in ACTION_SCOPES:
+                elif name not in ACTION_SCOPES and not name.startswith("_"):
                     # FIXME: handle unkown options at leafs
                     print(f"Unkown option: {prefix}:{name} with value: {candidate}-.-")
-                    typer.Exit(1)
+                    raise RuntimeError("Unkown config option")
 
         self.actions = flattened
         self.concat_display_prefixes()

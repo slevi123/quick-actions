@@ -10,6 +10,7 @@ label = "Send notification from a script"
 exec = './notify'
 prefix = '.'
 _copy = true
+ask_arg = true
 # [send.relpath.arguments.arg]
 # prompt=""
 # options_command = ""
