@@ -1,6 +1,6 @@
 from benedict import benedict
 from queue import Queue
-from typing import Dict
+from typing import Dict, Any
 import typer
 
 from quick_actions.constants import PREFIX_SCOPES, EXEC_PREFIX
@@ -14,6 +14,7 @@ class ActionConfigProcessor:
     def __init__(self):
         self.prefixed_envs = {}
         self.display_prefixes = {}
+        # TODO: prefix scoped shenanigen config, maybe start with __, self.prefixed_shanenigen 
 
         # FIXME:: check id collisions
         self.actions = {}
@@ -54,7 +55,7 @@ class ActionConfigProcessor:
             if nested_action_candidate_key not in (
                 *PREFIX_SCOPES,
                 *ACTION_SCOPES,
-            ):
+            ) and not nested_action_candidate_key.startswith("_"):
                 new_prefix = f"{prefix}.{nested_action_candidate_key}"
                 queue.put((new_prefix, action_candidate))
 
@@ -65,6 +66,17 @@ class ActionConfigProcessor:
                     # FIXME: this could be a big problem in future
                     action["envs"] = envs
                     # action["envs"] = {**action["envs"], **envs}
+
+    def process_shenanigen_extra(self, candidate: Dict[str, Any]):
+        shenanigen_extra = {}
+        for name, value in candidate.items():
+            if name.startswith("_"):
+                shenanigen_extra[name.removeprefix("_")] = value
+
+        candidate_new = {k: v for k, v in candidate.items() if not k.startswith("_")}
+        candidate_new["shenanigen_extra"] = shenanigen_extra
+
+        return candidate_new
 
     def load(self, actions: Dict):
         queue = Queue()
@@ -81,8 +93,9 @@ class ActionConfigProcessor:
             for name, candidate in subactions.items():
                 new_prefix = f"{prefix}.{name}" if prefix else name
 
-                if self.is_action_candidate(candidate):
-                    flattened[new_prefix] = {"id": new_prefix, **candidate}
+                if self.is_action_candidate(candidate): 
+                    candidate_new = self.process_shenanigen_extra(candidate)
+                    flattened[new_prefix] = {"id": new_prefix, **candidate_new}
 
                 elif isinstance(candidate, dict):
                     queue.put((new_prefix, candidate))

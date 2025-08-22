@@ -41,3 +41,8 @@ class ShenaniganPort(PortBase["ShenaniganPort"], ABC, port=True):
     @abstractmethod
     def use(self, command: str, use_shenanigan: Callable, *args, **kwargs) -> Any:
         pass
+
+    def post_output_hook(self):
+        pass
+
+    

@@ -50,7 +50,7 @@ class Runner:
 
         # FIXME: handle typing.Optional returns
 
-        self.__show_output(output)
+        selected_output = self.__show_output(output)
 
     def __main_menu(self) -> Optional[MainMenuResult]:
         return self.launcher.main_menu()
@@ -72,5 +72,5 @@ class Runner:
         # 3. fallback: first executor
         return self.executor.execute(action, args, use_shenanigan)
 
-    def __show_output(self, output: str):
+    def __show_output(self, output: str) -> Optional[str]:
         return self.launcher.show_output(output)

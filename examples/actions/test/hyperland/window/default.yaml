@@ -1,4 +1,15 @@
+env:
+  ALMA: le
 small-tl:
   label: "Small"
   exec: "something something"
-  # "$.builtin":
+  # arguments:
+  #   arg: 
+  #     label: "" 
+  #     prompt: ""
+  #     options_command = ""
+  #     # provider: "default"
+  #     # store_frecency = false
+  #     # options = []
+  #     # allow_any = true
+ 

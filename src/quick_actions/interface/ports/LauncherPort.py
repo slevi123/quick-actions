@@ -25,4 +25,4 @@ class LauncherPort(PortBase["LauncherPort"], ABC, port=True):
         pass
 
     def show_warning(self, title: str, message: str = "") -> bool:
-        show_error(title, message)
+        return self.show_error(title, message)

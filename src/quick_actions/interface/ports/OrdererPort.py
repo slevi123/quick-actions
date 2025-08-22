@@ -7,5 +7,5 @@ from quick_actions.interface.ports.PortBase import PortBase
 
 class OrdererPort(PortBase["OrdererPort"], ABC, port=True):
     @abstractmethod
-    def Order(actions: List[ActionConfig]) -> Self:
+    def sort(self, actions: List[ActionConfig]) -> List[ActionConfig]:
         pass
