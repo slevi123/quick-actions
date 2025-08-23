@@ -4,28 +4,17 @@ from quick_actions.interface.adapter.argument_provider.default_provider.Argument
 from quick_actions.interface.adapter.executor.local_executor.Executor import Executor
 from quick_actions.interface.adapter.launcher.menu_launcher.Launcher import Launcher
 from quick_actions.interface.adapter.shenanigan.builtin.Shenanigen import Shenanigan
+from quick_actions.interface.adapter.statistics.frecency.Statistics import (
+    StatisticsCollector,
+)
 from quick_actions.interface.container.ShenaniganContainer import ShenaniganContainer
 from quick_actions.interface.container.ExecutorContainer import ExecutorContainer
 from quick_actions.interface.container.ArgumentProviderContainer import (
     ArgumentProviderContainer,
 )
 from quick_actions.interface.container.LauncherContainer import LauncherContainer
+from quick_actions.interface.container.StatisticsContainer import StatisticsContainer
 from . import adapter
-from .ports.LauncherPort import LauncherPort
-from .ports.ExecutorPort import ExecutorPort
-from .ports.OrdererPort import OrdererPort
-from .ports.ShenaniganPort import ShenaniganPort
-from .ports.ArgumentProviderPort import ArgumentProviderPort
-from .ports.PersistancePort import PersistancePort
-from .ports.StatisticsPort import StatisticsPort
-
-# LauncherContainer = LauncherPort
-# OrdererContainer = OrdererPort
-# ExecutorContainer = ExecutorPort
-# ShenaniganContainer = ShenaniganPort
-# ArgumentProviderContainer = ArgumentProviderPort
-# StatisticsContainer = StatisticsPort
-# PersistanceContainer = PersistancePort
 
 
 def register_builtin_adapters():
@@ -36,6 +25,7 @@ def register_builtin_adapters():
     LauncherContainer.register_adapter("menu-launcher", Launcher)
     # OrdererPort
     ShenaniganContainer.register_adapter("builtin", Shenanigan)
+    StatisticsContainer.register_adapter("frecency-statistics", StatisticsCollector)
 
 
 register_builtin_adapters()
@@ -46,6 +36,6 @@ __all__ = [
     "ExecutorContainer",
     "ShenaniganContainer",
     "ArgumentProviderContainer",
-    # "StatisticsContainer",
+    "StatisticsContainer",
     # "PersistanceContainer"
 ]

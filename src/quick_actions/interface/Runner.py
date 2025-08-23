@@ -2,6 +2,7 @@ from typing import List, Callable, Dict, Optional
 
 from quick_actions.config.ConfigProvider import config
 from quick_actions.config.types.ActionConfig import ActionConfig
+from quick_actions.interface.container.StatisticsContainer import StatisticsContainer
 from quick_actions.interface.model.MainMenuResult import MainMenuResult
 from quick_actions.interface import (
     LauncherContainer,
@@ -39,6 +40,7 @@ class Runner:
 
         if selected_action is None:
             main_menu_result = self.__main_menu()
+            StatisticsContainer.post_menu(main_menu_result)
             if main_menu_result is None:
                 print("User cancelled in menu")  # TODO: handle user cancel
                 return 1
@@ -52,6 +54,10 @@ class Runner:
         # FIXME: handle typing.Optional returns
 
         selected_output = self.__show_output(output)
+        ShenaniganContainer.post_output(selected_output)
+        if selected_output is not None and selected_action.copy:
+            self.launcher.copy(selected_output)
+
 
     def __main_menu(self) -> Optional[MainMenuResult]:
         return self.launcher.main_menu()

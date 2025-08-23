@@ -1,5 +1,5 @@
 import subprocess
-from typing import Dict
+from typing import Dict, Optional
 from pathlib import Path
 import os
 from string import Template
@@ -9,7 +9,7 @@ class CommandRunner:
     def __init__(
         self,
         command: str,
-        envs: Dict = None,
+        envs: Optional[Dict] = None,
         print_err: bool = True,
         shell: bool = True,
         capture_output: bool = True,

@@ -1,13 +1,15 @@
-from abc import ABC, abstractmethod, abstractclassmethod
-from typing import Literal, Tuple, Callable, Any
+from abc import ABC, abstractmethod
+from typing import Literal, Optional, Tuple, Callable, Any
+
+from quick_actions.interface.model.MainMenuResult import MainMenuResult
 
 
 class ShenaniganPort(ABC):
-    SHENANIGEN_PREFIX = "unkown"
+    SHENANIGAN_PREFIX = "unkown"
 
     @classmethod
     def prefix_shenanigen_command(cls, command: str) -> str:
-        return "-".join((cls.SHENANIGEN_PREFIX, command))
+        return "-".join((cls.SHENANIGAN_PREFIX, command))
 
     @classmethod
     @abstractmethod
@@ -18,5 +20,8 @@ class ShenaniganPort(ABC):
     def use(self, command: str, use_shenanigan: Callable, *args, **kwargs) -> Any:
         pass
 
-    def post_output_hook(self):
+    # def post_menu_hook(self, main_menu_result: Optional[MainMenuResult]):
+    #     pass
+
+    def post_output_hook(self, selected_output: Optional[str]):
         pass

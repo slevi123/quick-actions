@@ -6,7 +6,6 @@ disabled_units = [
     "a",
     "b"
 ]
-# copy_command="wl-copy '{text_to_copy}'"
 # # TODO: dont forget the ''!!!
 
 [general.format]
@@ -23,9 +22,10 @@ menu_prompt = "quick actions"
 # # tag_separator = " "
 
 
-# [general.launcher]
-# # -------wofi
-# # launcher_command="wofi --prompt='{prompt}' --dmenu --width=70% --height=60%"
+[general.launcher]
+# -------wofi
+launcher_command="wofi --prompt='{prompt}' --dmenu --width=70% --height=60%"
+copy_command="wl-copy '{text_to_copy}'"
 
 # # -------rofi
 # launcher_command="rofi -dmenu -case-smart -markup-rows -p '{prompt}'"

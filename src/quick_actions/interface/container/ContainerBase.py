@@ -23,6 +23,9 @@ class ContainerBase(Generic[T], metaclass=ContainerMeta):
 
     @classmethod
     def register_adapter(cls, key_id: str, clazz: Type[T]):
+        if cls.__port_registry__.get(key_id) is not None:
+            raise RuntimeError(f"Duplicate key id! {key_id}") # FIXME: handle duplicate key_id
+        
         if cls._first_adapter_ is None:
             cls._first_adapter_ = key_id
             # FIXME: maybe avoid eager initializtion,

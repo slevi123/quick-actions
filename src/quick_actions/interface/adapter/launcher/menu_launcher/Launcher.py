@@ -1,5 +1,6 @@
 from typing import List, Optional
 
+from quick_actions.interface.adapter.launcher.menu_launcher.CopyAgent import CopyAgent
 from quick_actions.interface.ports.LauncherPort import LauncherPort
 from quick_actions.config.types.ActionConfig import ActionConfig
 from quick_actions.interface.model.MainMenuResult import MainMenuResult
@@ -55,6 +56,9 @@ class Launcher(LauncherPort):
 
     def ask(self, prompt: str) -> Optional[str]:
         return self.menu_invoker.execute(tuple(), prompt)
+    
+    def copy(self, to_copy: str):
+        CopyAgent().copy(to_copy)
 
     def show_output(self, output: str) -> Optional[str]:
         lines = output.strip().split("\n")

@@ -20,6 +20,10 @@ class LauncherPort(ABC):
         pass
 
     @abstractmethod
+    def copy(self, to_copy: str):
+        pass
+
+    @abstractmethod
     def show_error(self, title: str, message: str = "") -> bool:
         pass
 

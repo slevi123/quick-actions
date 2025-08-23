@@ -13,6 +13,7 @@ class ActionConfig(BaseModel):
     # TODO: maybe create config which represents better the config and create models...
     envs: Dict = Field(default_factory=dict)
     ask_arg: bool | int | Tuple[str] = False
+    copy_output: bool = False
     parent_dir: Path
 
     arguments: List[ActionArgumentConfig] = Field(default_factory=list)

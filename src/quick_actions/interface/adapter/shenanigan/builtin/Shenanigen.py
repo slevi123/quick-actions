@@ -7,15 +7,14 @@ Command = Literal["ask", "save", "load"]
 
 
 class Shenanigan(ShenaniganPort):
-    SHENANIGEN_PREFIX = "builtin"
+    SHENANIGAN_PREFIX = "builtin"
 
     @classmethod
     def register_commands(cls) -> Tuple[Command, ...]:
         return get_args(Command)
 
     def use(self, command: str, use_shenanigan: Callable, *args, **kwargs) -> Any:
-        unprefixed_command = command.removeprefix(self.SHENANIGEN_PREFIX + "-")
-        match unprefixed_command:
+        match command:
             case "ask":
                 return LauncherContainer.get_configured().ask(*args, **kwargs)
             case "save":
