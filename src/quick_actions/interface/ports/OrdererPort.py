@@ -2,9 +2,10 @@ from abc import ABC, abstractmethod
 from typing import List, Self
 
 from quick_actions.config.types.ActionConfig import ActionConfig
+from quick_actions.interface.ports.PortBase import PortBase
 
 
-class OrdererPort(ABC):
+class OrdererPort(PortBase, ABC):
     @abstractmethod
     def sort(self, actions: List[ActionConfig]) -> List[ActionConfig]:
         pass

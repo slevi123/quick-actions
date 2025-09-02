@@ -1,5 +1,3 @@
-from typing import TYPE_CHECKING
-
 from quick_actions.config.ConfigParser import ConfigParser
 from quick_actions.config.types.Config import MainConfig
 from rich import print
@@ -29,4 +27,4 @@ class ConfigProvider:
 
 
 # Only this should be imported everywhere, type is a trick for type hinting to work properly
-config: MainConfig = ConfigProvider()
+config: MainConfig = ConfigProvider() # type: ignore

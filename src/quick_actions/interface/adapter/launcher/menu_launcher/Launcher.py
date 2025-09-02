@@ -1,6 +1,9 @@
-from typing import List, Optional
+from typing import Dict, List, Optional, Tuple, Type
+
+from pydantic import BaseModel
 
 from quick_actions.interface.adapter.launcher.menu_launcher.CopyAgent import CopyAgent
+from quick_actions.interface.adapter.launcher.menu_launcher.config.MenuLauncherConfig import MenuLauncherConfig
 from quick_actions.interface.ports.LauncherPort import LauncherPort
 from quick_actions.config.types.ActionConfig import ActionConfig
 from quick_actions.interface.model.MainMenuResult import MainMenuResult
@@ -9,23 +12,28 @@ from quick_actions.interface.adapter.launcher.menu_launcher.MenuInvoker import (
     MenuInvoker,
 )
 from quick_actions.interface.adapter.launcher.menu_launcher.Formatter import Formatter
-from quick_actions.config.ConfigProvider import config
 from quick_actions.utility.functions import find_first
 
 
-class Launcher(LauncherPort):
-    def __init__(self):
-        self.menu_invoker = MenuInvoker()
+class Launcher(LauncherPort[MenuLauncherConfig]):
+    config_class = MenuLauncherConfig
 
-    def main_menu(self) -> Optional[MainMenuResult]:
-        formatter = Formatter()
+    def __init__(self, adapter_config):
+        super().__init__(adapter_config)
+        self.menu_invoker = MenuInvoker(self.config)
+
+    def get_config_schema(self):
+        return MenuLauncherConfig
+
+    def main_menu(self, actions: Tuple[ActionConfig, ...]) -> Optional[MainMenuResult]:
+        formatter = Formatter(self.config)
 
         action_lookup = {
             formatter.format_action(action): action
-            for action in config.actions.values()
+            for action in actions
         }
         action_representations = tuple(
-            map(formatter.format_action, config.actions.values())
+            map(formatter.format_action, actions)
         )
 
         chosen_representation: Optional[str] = self.menu_invoker.execute(
@@ -35,7 +43,7 @@ class Launcher(LauncherPort):
         if chosen_representation is None:
             return None
 
-        prefix_result = self.__search_for_prefix(chosen_representation)
+        prefix_result = self.__search_for_prefix(chosen_representation, actions)
         if prefix_result:
             return prefix_result
 
@@ -46,8 +54,8 @@ class Launcher(LauncherPort):
 
         return MainMenuResult(chosen_action)
 
-    def __search_for_prefix(self, term: str) -> Optional[MainMenuResult]:
-        for action in config.actions.values():
+    def __search_for_prefix(self, term: str, actions: Tuple[ActionConfig, ...]) -> Optional[MainMenuResult]:
+        for action in actions:
             if action.prefix is not None and term.startswith(action.prefix):
                 # FIXME: action prefix priorities instead of random
                 arg = term.removeprefix(action.prefix)
@@ -58,7 +66,7 @@ class Launcher(LauncherPort):
         return self.menu_invoker.execute(tuple(), prompt)
     
     def copy(self, to_copy: str):
-        CopyAgent().copy(to_copy)
+        CopyAgent(self.config).copy(to_copy)
 
     def show_output(self, output: str) -> Optional[str]:
         lines = output.strip().split("\n")

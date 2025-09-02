@@ -1,14 +1,29 @@
 from abc import ABC, abstractmethod
-from typing import Any
+from typing import Any, TypeVar
 
+from pydantic import BaseModel
 
-class PersistancePort(ABC):
-    @abstractmethod
-    def flush_whole_store(self):
+from quick_actions.interface.ports.PortBase import EmptySchema, PortBase
+
+ConfigSchema = TypeVar("ConfigSchema", bound=BaseModel)
+
+class PersistancePort(PortBase[ConfigSchema], ABC):
+    config_class = EmptySchema
+
+    def load_hook(self):
+        """Intended to be called at program start"""
         pass
 
-    @abstractmethod
-    def load_whole_store(self):
+    def persist_hook(self):
+        """Intended to be called everytime a full flush is needed"""
+        pass
+
+    def connect(self):
+        """Intended to be called at program start"""
+        pass
+
+    def close(self):
+        """Intended to be called before program exit"""
         pass
 
     @abstractmethod
@@ -16,5 +31,5 @@ class PersistancePort(ABC):
         pass
 
     @abstractmethod
-    def load(self, key: str) -> Any:
+    def get(self, key: str) -> Any:
         pass

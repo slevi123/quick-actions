@@ -1,8 +1,10 @@
 from abc import ABCMeta
-from typing import Dict, Generic, Iterator, Optional, Type, TypeVar
+from typing import Any, Dict, Generic, Iterator, Optional, Type, TypeVar
+
+from quick_actions.interface.ports.PortBase import PortBase
 
 
-T = TypeVar("T")
+T = TypeVar("T", bound=PortBase)
 
 
 class ContainerMeta(ABCMeta):
@@ -10,6 +12,7 @@ class ContainerMeta(ABCMeta):
         dct["_first_adapter_"] = None
         dct["__port_registry__"] = {}
         dct["__configured_adapter__"] = None
+        dct["__adapter_clazzes__"] = {}
 
         new_cls = super().__new__(cls, name, bases, dct)
 
@@ -17,8 +20,10 @@ class ContainerMeta(ABCMeta):
 
 
 class ContainerBase(Generic[T], metaclass=ContainerMeta):
-    _first_adapter_: Optional[str]
+    __adapter_clazzes__: Dict[str, Type[T]]
     __port_registry__: Dict[str, T]
+    
+    _first_adapter_: Optional[str]
     __configured_adapter__: Optional[T]
 
     @classmethod
@@ -30,7 +35,7 @@ class ContainerBase(Generic[T], metaclass=ContainerMeta):
             cls._first_adapter_ = key_id
             # FIXME: maybe avoid eager initializtion,
             #   for example, if only one executor will be run, consider daemon and caching.
-        cls.__port_registry__[key_id] = clazz()
+        cls.__adapter_clazzes__[key_id] = clazz
         print(f"Registered {key_id} -> {cls.__name__}")
 
     @classmethod
@@ -67,3 +72,44 @@ class ContainerBase(Generic[T], metaclass=ContainerMeta):
     def adapters(cls) -> Iterator[T]:
         # FIXME: make sure no collision in commands
         return iter(cls.__port_registry__.values())
+
+    @classmethod
+    def init_with_conf(cls, port_conf_dict: Dict[str, Dict[str, Any]]):
+        conf_models = {}
+
+        for key, adapter_clazz in cls.__adapter_clazzes__.items():
+            adapter_config = port_conf_dict.get(key)
+            if adapter_config is not None:
+                del port_conf_dict[key]
+            else:
+                adapter_config = {}
+
+            cls.__port_registry__[key] = adapter_clazz(adapter_config)
+            conf_models[key] = cls.__port_registry__[key].config
+
+        print(cls.__port_registry__, cls.__adapter_clazzes__)
+
+
+        if len(port_conf_dict) == 1:
+            key = list(port_conf_dict.keys())[0]
+            raise RuntimeError(f"Implementation doesnt exist with key: {key} in {cls.__name__}") # FIXME
+        elif len(port_conf_dict) != 0:
+            keys = ", ".join(port_conf_dict.keys())
+            raise RuntimeError(f"Implementations do not exist with keys: {keys} in {cls.__name__}") # FIXME
+
+
+
+        # for key, value in port_conf_dict.items():
+        #     implementation = cls.__port_registry__.get(key)
+        #     if implementation is None:
+        #         raise RuntimeError(f"Implementation doesnt exists with key: {key} in {cls.__name__}") # FIXME
+            
+        #     schema = implementation.get_config_schema() 
+        #     if schema is None:
+        #         raise RuntimeError(f"Implementation {key} in {cls.__name__} doesnt expose config values")
+            
+        #     config = schema(**value)
+        #     implementation.__class__.__config__ = config
+        #     conf_models[key] = config
+
+        return conf_models

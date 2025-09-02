@@ -2,9 +2,10 @@ from abc import ABC, abstractmethod
 from typing import Literal, Optional, Tuple, Callable, Any
 
 from quick_actions.interface.model.MainMenuResult import MainMenuResult
+from quick_actions.interface.ports.PortBase import PortBase
 
 
-class ShenaniganPort(ABC):
+class ShenaniganPort(PortBase, ABC):
     SHENANIGAN_PREFIX = "unkown"
 
     @classmethod

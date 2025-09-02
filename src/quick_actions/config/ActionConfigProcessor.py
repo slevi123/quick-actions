@@ -102,7 +102,7 @@ class ActionConfigProcessor:
                 elif name not in ACTION_SCOPES and not name.startswith("_"):
                     # FIXME: handle unkown options at leafs
                     print(f"Unkown option: {prefix}:{name} with value: {candidate}-.-")
-                    raise RuntimeError("Unkown config option")
+                    raise RuntimeError(f"Unkown config option {prefix}:{name}")
 
         self.actions = flattened
         self.concat_display_prefixes()

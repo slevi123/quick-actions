@@ -1,10 +1,12 @@
 from typing import Dict, List, Optional, Tuple
 
 from quick_actions.utility.CommandRunner import CommandRunner
-from quick_actions.config.ConfigProvider import config
 
 
 class MenuInvoker:
+    def __init__(self, adapter_config) -> None:
+        self.adapter_config = adapter_config
+
     def execute(self, options: Tuple[str, ...], prompt: str = "") -> Optional[str]:
         actions_joined = "\n".join(options)
         menu_command = (
@@ -22,7 +24,7 @@ class MenuInvoker:
         return menu_output
 
     def expand_launcher_command(self, prompt: str):
-        template = config.general.launcher.launcher_command
+        template = self.adapter_config.launcher_command
         template = template.replace("{prompt}", prompt)
 
         return template

@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import List
+from typing import Any, Dict, List
 
 from quick_actions.config.types.FormatConfig import FormatConfig
 from quick_actions.config.types.LauncherConfig import LauncherConfig
@@ -7,8 +7,6 @@ from quick_actions.config.types.LauncherConfig import LauncherConfig
 
 class GeneralConfig(BaseModel):
     disabled_units: List[str] = Field(default_factory=list)
-
-    # copy_command: str = "wl-copy {text_to_copy}"
 
     # launcher: LauncherConfig
 
@@ -19,4 +17,3 @@ class GeneralConfig(BaseModel):
     default_executor: str = "local-executor"
 
     # persistance_settings: Persistance = None
-    # persistance: InitVar[ Dict | None] = None

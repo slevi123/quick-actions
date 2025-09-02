@@ -57,8 +57,8 @@ def default(
     launcher_key = config_instance.general.default_launcher
     if launcher:
         launcher_key = launcher
+        
     LauncherContainer.set_configured_adapter(launcher_key)
-
     ExecutorContainer.set_configured_adapter("local-executor")
 
 

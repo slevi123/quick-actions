@@ -7,6 +7,7 @@ import typer
 from rich import print
 from typing import Optional
 
+from quick_actions.config.AdapterParser import AdapterParser
 from quick_actions.config.types.Config import MainConfig
 from quick_actions.config.ActionConfigProcessor import ActionConfigProcessor
 
@@ -42,6 +43,7 @@ class ConfigParser:
         read_data_dict = dict(read_data)
 
         action_config_processor = ActionConfigProcessor()
+        AdapterParser().parse(read_data_dict)
         actions_dict: Dict[str, Any] = read_data_dict["actions"]
         action_config_processor.load(actions_dict)
         read_data_dict["actions"] = action_config_processor.actions
@@ -50,7 +52,7 @@ class ConfigParser:
         except ValidationError as exc:
             print(repr(exc.errors()))
             # FIXME: error handling
-            raise RuntimeError("wrong config")
+            raise RuntimeError("wrong config", exc)
             # > 'arguments_type'
 
     @classmethod

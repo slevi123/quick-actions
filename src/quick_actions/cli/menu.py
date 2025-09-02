@@ -13,4 +13,5 @@ app = typer.Typer()
 
 @app.command()
 def menu():
-    Runner().run()
+    with Runner() as r:
+        r.run()

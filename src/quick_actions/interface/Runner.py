@@ -1,7 +1,8 @@
-from typing import List, Callable, Dict, Optional
+from typing import List, Callable, Dict, Optional, Tuple
 
 from quick_actions.config.ConfigProvider import config
 from quick_actions.config.types.ActionConfig import ActionConfig
+from quick_actions.interface.container.PersistanceContainer import PersistanceContainer
 from quick_actions.interface.container.StatisticsContainer import StatisticsContainer
 from quick_actions.interface.model.MainMenuResult import MainMenuResult
 from quick_actions.interface import (
@@ -17,6 +18,16 @@ class Runner:
     def __init__(self):
         self.launcher = LauncherContainer.get_configured()
         self.executor = ExecutorContainer.get_configured()
+
+    def __enter__(self):
+        print("entered")
+        PersistanceContainer.init()
+        return self
+
+    def __exit__(self, type, value, traceback):
+        print("exited")
+        PersistanceContainer.close()
+
 
     def run_id(
         self,
@@ -39,7 +50,7 @@ class Runner:
             args = {}
 
         if selected_action is None:
-            main_menu_result = self.__main_menu()
+            main_menu_result = self.__main_menu(tuple(config.actions.values()))
             StatisticsContainer.post_menu(main_menu_result)
             if main_menu_result is None:
                 print("User cancelled in menu")  # TODO: handle user cancel
@@ -59,8 +70,8 @@ class Runner:
             self.launcher.copy(selected_output)
 
 
-    def __main_menu(self) -> Optional[MainMenuResult]:
-        return self.launcher.main_menu()
+    def __main_menu(self, actions: Tuple[ActionConfig, ...]) -> Optional[MainMenuResult]:
+        return self.launcher.main_menu(actions)
 
     def __collect_arguments(
         self, action: ActionConfig, args: Dict[str, str], use_shenanigan: Callable

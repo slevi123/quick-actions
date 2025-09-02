@@ -18,6 +18,7 @@ class ActionConfig(BaseModel):
 
     arguments: List[ActionArgumentConfig] = Field(default_factory=list)
     shenanigen_extra: Dict[str, Any]
+    #### persistance: Dict[str, Dict[str, Any]] = Field(default_factory=dict)
     # sleep_before: float | int | None = None
     # search_tags: str | None = None
     # prefix: str | None = None
